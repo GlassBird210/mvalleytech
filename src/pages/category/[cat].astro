@@ -115,13 +115,18 @@ bRows.forEach((r, originalIndex) => {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="(주)엠밸리테크">
+<meta property="og:description" content="산업용 계측기, 수분활성도 측정기, 노점계, 유량계 등 제품 대여 및 판매 견적 문의">
+<meta property="og:image" content="https://mvalleytech.netlify.app/MVT-EX/mvalleytech_logo_big.jpg">
+<meta property="og:url" content="https://www.mvalley.co.kr/">
+<meta property="og:type" content="website">
 <title>(주)엠밸리테크 - 카테고리</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans KR', sans-serif; }
   body { background-color: #f8fafc; color: #333; line-height: 1.6; }
   .layer-1 { width: 100%; background-color: #ffffff; border-bottom: 2px solid #0f4c81; }
-  .main-banner { width: 100%; height: 350px; background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/MVT-EX/mainbanner.jpg') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-align: center; padding: 0 15px; cursor: pointer; }
+  .main-banner { width: 100%; height: 350px; background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/MVT-EX/mvalleytech_mainbanner.jpg') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-align: center; padding: 0 15px; cursor: pointer; }
   .main-banner h1 { font-size: 54px; font-weight: 500; letter-spacing: -0.5px; }
   .main-banner p { font-size: 32px; font-weight: 300; margin-top: 8px; opacity: 0.9; }
   .gnb-menu { display: flex; justify-content: center; background-color: #0f4c81; flex-wrap: wrap; }
@@ -192,11 +197,11 @@ bRows.forEach((r, originalIndex) => {
     <div id="sub-prod" class="sub-menu-group active">
       <a href="/category/all" class={`sub-btn ${cat === 'all' ? 'active' : ''}`}>전체</a>
       <a href="/category/dew" class={`sub-btn ${cat === 'dew' ? 'active' : ''}`}>노점계</a>
+      <a href="/category/gasana" class={`sub-btn ${cat === 'gasana' ? 'active' : ''}`}>가스분석기</a>
+      <a href="/category/gasdet" class={`sub-btn ${cat === 'gasdet' ? 'active' : ''}`}>가스측정기</a>
       <a href="/category/aw" class={`sub-btn ${cat === 'aw' ? 'active' : ''}`}>수분활성도측정기</a>
       <a href="/category/moist" class={`sub-btn ${cat === 'moist' ? 'active' : ''}`}>수분측정기</a>
       <a href="/category/flow" class={`sub-btn ${cat === 'flow' ? 'active' : ''}`}>유량계</a>
-      <a href="/category/gasana" class={`sub-btn ${cat === 'gasana' ? 'active' : ''}`}>가스분석기</a>
-      <a href="/category/gasdet" class={`sub-btn ${cat === 'gasdet' ? 'active' : ''}`}>가스측정기</a>
       <a href="/category/temp" class={`sub-btn ${cat === 'temp' ? 'active' : ''}`}>정밀 온습도계</a>
     </div>
   </div>
@@ -226,6 +231,31 @@ bRows.forEach((r, originalIndex) => {
       <div class="card-grid" id="grid-노점계" set:html={htmlGridDew}></div>
     </div>
 
+    <div id="prod-gasana" class={`content-panel ${targetId === 'prod-gasana' ? 'active' : ''}`}>
+      <div class="sub2-menu-box" id="sub2-가스분석기">
+        <button class="sub2-btn active" onclick="filterSub2('grid-가스분석기', 'all', this)">All</button><span class="sub2-divider">|</span>
+        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '산소', this)">산소(O₂)</button><span class="sub2-divider">|</span>
+        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '수분', this)">수분(H₂O) / 중수(D₂O)</button><span class="sub2-divider">|</span>
+        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '일산화탄소', this)">일산화탄소(CO)</button><span class="sub2-divider">|</span>
+        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '이산화탄소', this)">이산화탄소(CO₂)</button><span class="sub2-divider">|</span>
+        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '메탄', this)">메탄(CH₄)</button><span class="sub2-divider">|</span>
+        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '암모니아', this)">암모니아(NH₃)</button><span class="sub2-divider">|</span>
+        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '특수가스', this)">특수가스</button>
+		<button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '다종가스', this)">다종가스</button>
+		<button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '장비', this)">장비</button>
+      </div>
+      <div class="card-grid" id="grid-가스분석기" set:html={htmlGridGasana}></div>
+    </div>
+
+    <div id="prod-gasdet" class={`content-panel ${targetId === 'prod-gasdet' ? 'active' : ''}`}>
+      <div class="sub2-menu-box" id="sub2-가스측정기">
+        <button class="sub2-btn active" onclick="filterSub2('grid-가스측정기', 'all', this)">All</button><span class="sub2-divider">|</span>
+        <button class="sub2-btn" onclick="filterSub2('grid-가스측정기', '산소', this)">산소</button><span class="sub2-divider">|</span>
+        <button class="sub2-btn" onclick="filterSub2('grid-가스측정기', '다종가스', this)">다종가스</button>
+      </div>
+      <div class="card-grid" id="grid-가스측정기" set:html={htmlGridGasdet}></div>
+    </div>
+
     <div id="prod-aw" class={`content-panel ${targetId === 'prod-aw' ? 'active' : ''}`}>
       <div class="sub2-menu-box" id="sub2-수분활성도측정기">
         <button class="sub2-btn active" onclick="filterSub2('grid-수분활성도측정기', 'all', this)">All</button><span class="sub2-divider">|</span>
@@ -253,31 +283,6 @@ bRows.forEach((r, originalIndex) => {
         <button class="sub2-btn" onclick="filterSub2('grid-유량계', '인라인', this)">인라인(면적식)</button>
       </div>
       <div class="card-grid" id="grid-유량계" set:html={htmlGridFlow}></div>
-    </div>
-
-    <div id="prod-gasana" class={`content-panel ${targetId === 'prod-gasana' ? 'active' : ''}`}>
-      <div class="sub2-menu-box" id="sub2-가스분석기">
-        <button class="sub2-btn active" onclick="filterSub2('grid-가스분석기', 'all', this)">All</button><span class="sub2-divider">|</span>
-        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '산소', this)">산소(O₂)</button><span class="sub2-divider">|</span>
-        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '수분', this)">수분(H₂O) / 중수(D₂O)</button><span class="sub2-divider">|</span>
-        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '일산화탄소', this)">일산화탄소(CO)</button><span class="sub2-divider">|</span>
-        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '이산화탄소', this)">이산화탄소(CO₂)</button><span class="sub2-divider">|</span>
-        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '메탄', this)">메탄(CH₄)</button><span class="sub2-divider">|</span>
-        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '암모니아', this)">암모니아(NH₃)</button><span class="sub2-divider">|</span>
-        <button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '특수가스', this)">특수가스</button>
-		<button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '다종가스', this)">다종가스</button>
-		<button class="sub2-btn" onclick="filterSub2('grid-가스분석기', '장비', this)">장비</button>
-      </div>
-      <div class="card-grid" id="grid-가스분석기" set:html={htmlGridGasana}></div>
-    </div>
-
-    <div id="prod-gasdet" class={`content-panel ${targetId === 'prod-gasdet' ? 'active' : ''}`}>
-      <div class="sub2-menu-box" id="sub2-가스측정기">
-        <button class="sub2-btn active" onclick="filterSub2('grid-가스측정기', 'all', this)">All</button><span class="sub2-divider">|</span>
-        <button class="sub2-btn" onclick="filterSub2('grid-가스측정기', '산소', this)">산소</button><span class="sub2-divider">|</span>
-        <button class="sub2-btn" onclick="filterSub2('grid-가스측정기', '다종가스', this)">다종가스</button>
-      </div>
-      <div class="card-grid" id="grid-가스측정기" set:html={htmlGridGasdet}></div>
     </div>
 
     <div id="prod-temp" class={`content-panel ${targetId === 'prod-temp' ? 'active' : ''}`}>
