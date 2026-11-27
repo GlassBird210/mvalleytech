@@ -336,6 +336,24 @@ bRows.forEach((r, originalIndex) => {
         card.style.display = (textToSearch || '').includes(query) ? 'flex' : 'none';
       });
     }
+	
+	// 등록된 제품이 없는 2차 카테고리 버튼 자동 숨김
+    document.querySelectorAll('.sub2-menu-box').forEach(box => {
+      box.querySelectorAll('.sub2-btn').forEach(btn => {
+        const match = (btn.getAttribute('onclick') || '').match(/filterSub2\('([^']+)',\s*'([^']+)'/);
+        if (match && match[2] !== 'all') {
+          const cards = document.querySelectorAll(`#${match[1]} .card`);
+          const keyword = match[2].toLowerCase().trim();
+          const hasProduct = Array.from(cards).some(c => (c.getAttribute('data-cat2') || '').toLowerCase().includes(keyword));
+          if (!hasProduct) {
+            btn.style.display = 'none';
+            if (btn.previousElementSibling?.classList.contains('sub2-divider')) {
+              btn.previousElementSibling.style.display = 'none';
+            }
+          }
+        }
+      });
+    });
 
     Object.assign(window, { filterSub2, filterProducts });
   </script>
