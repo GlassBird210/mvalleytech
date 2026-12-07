@@ -53,6 +53,7 @@ const formattedDesc = desc
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="(주)엠밸리테크">
   <meta property="og:description" content="산업용 계측기, 수분활성도 측정기, 노점계, 유량계 등 제품 대여 및 판매 견적 문의">
   <meta property="og:image" content="https://mvalleytech.netlify.app/MVT-EX/mvalleytech_logo_big.jpg">
@@ -93,13 +94,13 @@ const formattedDesc = desc
       <h1>(주)엠밸리테크</h1>
       <p>세계일류를 꿈꾸는, 능동적이고 적극적인 개척정신</p>
     </div>
-    <div class="gnb-menu">
-      <button class="gnb-btn" onclick="location.href='/'">제품소개</button>
-      <button class="gnb-btn" onclick="location.href='/'">기술자료</button>
-      <button class="gnb-btn" onclick="location.href='/'">견적문의</button>
-      <button class="gnb-btn" onclick="location.href='/'">고객센터</button>
-      <button class="gnb-btn" onclick="location.href='/'">회사소개</button>
-    </div>
+	<div class="gnb-menu">
+	  <button class="gnb-btn active" onclick="location.href='/category/all'">제품소개</button>
+	  <button class="gnb-btn" onclick="location.href='/board/category/all'">기술자료</button>
+	  <button class="gnb-btn" onclick="location.href='/quote'">견적문의</button>
+	  <button class="gnb-btn" onclick="location.href='/cs'">고객센터</button>
+	  <button class="gnb-btn" onclick="location.href='/about'">회사소개</button>
+	</div>
   </div>
 
   <div class="detail-wrap">

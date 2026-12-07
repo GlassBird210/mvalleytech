@@ -7,15 +7,16 @@ const boardJson = JSON.parse(boardText.substring(47, boardText.length - 2));
 let bRows = (boardJson.table.rows || []).filter(r => r.c && r.c[0]?.v && r.c[0].v !== '분류');
 
 let htmlBoardNotice = '';
-bRows.reverse().forEach((r, originalIndex) => {
+bRows.forEach((r, originalIndex) => {
   const c = r.c;
   if (!c || !c[0]) return;
   const category = c[0]?.v || '';
   const title = c[1]?.v || c[1]?.f || '제목 없음';
   const date = c[2]?.f || c[2]?.v || '날짜 없음';
-  
+
   if (category === '공지사항') {
-    htmlBoardNotice += `<tr><td>${category}</td><td class="b-title" onclick="location.href='/board/${originalIndex}'">${title}</td><td>${date}</td></tr>`;
+    const rowHtml = `<tr><td>${category}</td><td class="b-title" onclick="location.href='/board/${originalIndex}'">${title}</td><td>${date}</td></tr>`;
+    htmlBoardNotice = rowHtml + htmlBoardNotice; // 최신글이 위로 오도록 앞에 추가
   }
 });
 ---

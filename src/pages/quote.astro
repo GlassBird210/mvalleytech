@@ -65,7 +65,7 @@
       <div class="quote-row"><label class="quote-label">모델명</label><input type="text" id="wModel" class="quote-input"></div>
       <div class="quote-row"><label class="quote-label">용도(예: 실험실 설치)</label><input type="text" id="wUsage" class="quote-input"></div>
       <div class="quote-row"><label class="quote-label">유체(예: 기체, O2)</label><input type="text" id="wFluid" class="quote-input"></div>
-      <div class="quote-row"><label class="quote-label">온도 및 압력</label><input type="text" id="wFluid" class="quote-input"></div>
+      <div class="quote-row"><label class="quote-label">온도 및 압력</label><input type="text" id="wTemp" class="quote-input"></div>
       <div class="quote-row"><label class="quote-label">방폭 or 비방폭</label><input type="text" id="wExp" class="quote-input"></div>
       <div class="quote-row"><label class="quote-label">수량</label><input type="text" id="wQty" class="quote-input" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')"></div>
       <div class="quote-row"><label class="quote-label">기타 문의사항</label><input type="text" id="wContent" class="quote-input" required placeholder="내용을 입력해주세요."></div>
@@ -102,6 +102,7 @@
       formData.append('model', document.getElementById('wModel').value);
       formData.append('usage', document.getElementById('wUsage').value);
       formData.append('fluid', document.getElementById('wFluid').value);
+	  formData.append('temp', document.getElementById('wTemp').value);
       formData.append('exp', document.getElementById('wExp').value);
       formData.append('qty', document.getElementById('wQty').value);
       formData.append('content', document.getElementById('wContent').value);
